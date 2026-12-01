@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atlas Trafo | Liquid-immersed transformers up to 20 MVA (design concept)</title>
+<meta name="description" content="Liquid-immersed distribution and power transformers up to 20 MVA and 36 kV, engineered in Izmir. Request a quotation online.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#313187">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#313187;--deep:#1e1852;--mint:#5ec4b3;--grey:#f1efed;--ink:#17153a;--mut:#66647c;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Red Hat Display',Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{width:min(1280px,100% - 48px);margin:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;color:var(--blue);margin-bottom:16px}
+.eyebrow:before{content:"";width:34px;height:3px;background:var(--mint)}
+h2{font-size:clamp(32px,4.6vw,60px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
+.pad{padding:130px 0}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 28px;border-radius:99px;font-weight:700;font-size:15px;background:var(--mint);color:var(--deep);transition:background .3s,gap .3s}
+.btn:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.btn:hover{background:#fff;gap:20px}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.line:hover{background:#fff;color:var(--deep)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .35s,box-shadow .35s}
+header.solid{background:rgba(49,49,135,.97);box-shadow:0 8px 30px rgba(20,16,70,.25)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px;transition:height .35s}
+header.solid .wrap{height:70px}
+header .logo img{height:32px}
+nav{display:flex;gap:34px;font-weight:600;font-size:15px}
+nav a{padding:10px 0;background:linear-gradient(var(--mint),var(--mint)) left bottom/0 2px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:100% 2px}
+header .btn{min-height:44px;padding:0 22px}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:var(--mint);width:0}
+
+.hero{height:min(100vh,880px);min-height:620px;position:relative;color:#fff;background:var(--deep);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.on{opacity:1}.slide.on img{animation:ken 9s ease-out forwards}
+@keyframes ken{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,24,82,.9),rgba(49,49,135,.35) 60%,rgba(49,49,135,.1)),linear-gradient(0deg,rgba(30,24,82,.85),transparent 45%)}
+.hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:190px}
+h1{font-size:clamp(52px,9vw,128px);font-weight:800;line-height:.95;letter-spacing:-.04em}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 span i{display:block;font-style:normal;animation:up 1.1s var(--ease) both}
+h1 span+span i{animation-delay:.12s;color:var(--mint)}
+@keyframes up{from{transform:translateY(105%)}}
+.hero p{font-size:clamp(17px,1.6vw,22px);margin:22px 0 32px;font-weight:400;opacity:.9}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.tabs{position:absolute;z-index:2;left:0;right:0;bottom:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tabs button{color:#fff;text-align:left;padding:18px 0 6px;position:relative;font-weight:600;opacity:.55;transition:opacity .3s}
+.tabs button.on{opacity:1}
+.tabs button:before,.tabs button:after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:rgba(255,255,255,.35)}
+.tabs button:after{width:0;background:var(--mint)}
+.tabs button.on:after{animation:fill 6s linear forwards}
+@keyframes fill{to{width:100%}}
+
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:end}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dcd9e6}
+.stat{padding:26px 0;border-bottom:1px solid #dcd9e6}
+.stat b{display:block;font-size:clamp(36px,4vw,56px);font-weight:300;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:14px;color:var(--mut);font-weight:500}
+
+.deep{background:var(--deep);color:#fff}
+.deep .eyebrow{color:var(--mint)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.markets{display:flex;gap:10px;height:540px}
+.mk{position:relative;flex:1;border-radius:18px;overflow:hidden;color:#fff;text-align:left;transition:flex .7s var(--ease)}
+.mk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:transform .9s var(--ease),filter .5s}
+.mk:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,24,82,.94),rgba(49,49,135,.2) 60%,rgba(49,49,135,.45))}
+.mk.on{flex:3.6}.mk.on img{filter:none;transform:scale(1.05)}
+.mk div{position:absolute;z-index:1;left:24px;right:20px;bottom:24px}
+.mk b{display:block;font-size:24px;line-height:1.15}
+.mk span{display:block;max-height:0;opacity:0;overflow:hidden;transition:.5s;font-size:16px;max-width:360px}
+.mk.on span{max-height:80px;opacity:.88;margin-top:8px}
+
+.explorer{display:grid;grid-template-columns:340px 1fr;gap:56px}
+.plist{display:flex;flex-direction:column;border-top:1px solid #dcd9e6}
+.plist button{min-height:66px;text-align:left;font-size:21px;font-weight:600;border-bottom:1px solid #dcd9e6;display:flex;align-items:center;justify-content:space-between;color:#8c8aa3;transition:color .25s,padding .35s var(--ease)}
+.plist button:after{content:"";width:9px;height:9px;border:solid var(--mint);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:0;transition:.3s}
+.plist button.on,.plist button:hover{color:var(--blue)}
+.plist button.on{padding-left:14px}.plist button.on:after{opacity:1}
+.stage{position:relative;border-radius:22px;overflow:hidden;min-height:540px;background:var(--grey)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img.swap{animation:wipe .8s var(--ease)}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%);transform:scale(1.1)}to{clip-path:inset(0)}}
+.spec{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(255,255,255,.95);border-radius:14px;padding:22px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.spec small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.spec b{font-size:17px;color:var(--blue)}
+
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1280px)/2)) 24px;scroll-padding:0 max(24px,calc((100vw - 1280px)/2));scrollbar-width:none}
+.unit{flex:0 0 min(520px,84vw);scroll-snap-align:start}
+.unit figure{aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.unit img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.unit:hover img{transform:scale(1.06)}
+.unit .meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:18px}
+.unit b{font-size:34px;font-weight:300;color:var(--blue);white-space:nowrap}
+.unit span{color:var(--mut);font-weight:600;text-align:right}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #cfccdd;display:grid;place-items:center;transition:.3s}
+.arrows button:hover{background:var(--blue);color:#fff;box-shadow:none}
+.arrows button:before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.arrows button:first-child:before{transform:rotate(-135deg)}
+
+.journey{background:var(--grey)}
+.flow{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:start}
+.sticky{position:sticky;top:100px;height:min(calc(100vh - 140px),620px);border-radius:22px;overflow:hidden}
+.sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s var(--ease)}
+.sticky img.on{opacity:1;transform:none}
+.step{min-height:min(52vh,400px);display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step em{font-style:normal;font-weight:300;font-size:72px;color:var(--mint);line-height:1}
+.step h3{font-size:36px;margin:10px 0 8px;color:var(--blue);letter-spacing:-.02em}
+.step p{font-size:18px;color:var(--mut);max-width:420px}
+
+.plant{position:relative;height:min(86vh,720px);color:#fff;overflow:hidden}
+.plant>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.plant:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,24,82,.92),rgba(30,24,82,0) 62%)}
+.plant .wrap{position:absolute;z-index:1;left:0;right:0;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.plant dl{display:flex;gap:48px}
+.plant dd{font-size:44px;font-weight:300;color:var(--mint);line-height:1.1}
+.plant dt{font-size:14px;opacity:.8}
+
+.time{display:grid;grid-template-columns:repeat(7,1fr);margin-top:56px}
+.time div{border-top:2px solid #dcd9e6;padding:26px 18px 0 0;position:relative}
+.time div:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.time div:last-child:before{background:var(--mint);border-color:var(--mint)}
+.time b{display:block;font-size:28px;color:var(--blue)}
+.time span{font-size:14px;color:var(--mut)}
+
+.blue{background:var(--blue);color:#fff}.blue .eyebrow{color:var(--mint)}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(255,255,255,.18);padding:22px 0}
+.marquee div{display:inline-flex;animation:mq 45s linear infinite}
+.marquee.rev div{animation-direction:reverse}
+.marquee span{font-size:clamp(32px,5vw,64px);font-weight:300;padding-right:36px;display:inline-flex;align-items:center;gap:36px}
+.marquee span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.certs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:64px}
+.certs div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px 18px;transition:.35s}
+.certs div:hover{background:#fff;color:var(--blue);transform:translateY(-6px)}
+.certs b{display:block;font-size:24px}.certs span{font-size:13px;opacity:.75}
+
+.config{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:48px}
+.panel{background:var(--grey);border-radius:22px;padding:36px;display:grid;gap:30px}
+.field>label,.field>p{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 20px;border-radius:99px;background:#fff;font-weight:600;transition:.25s}
+.chips button.on{background:var(--blue);color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.result{background:var(--deep);color:#fff;border-radius:22px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.result>img{position:absolute;right:-60px;top:-30px;width:260px;opacity:.07}
+.result .big{font-size:clamp(48px,5vw,72px);font-weight:300;color:var(--mint);line-height:1}
+.result ul{list-style:none}.result li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.result li span{opacity:.65}
+.result .btn{justify-content:center}
+
+footer{background:var(--deep);color:#fff;padding:70px 0 36px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.fgrid img{height:34px}
+.fgrid b{display:block;margin-bottom:8px;color:var(--mint);font-size:14px}
+.fgrid p,.fgrid a:not(.btn){opacity:.8;display:block}
+.fine{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;opacity:.55}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){nav{display:none}.intro,.explorer,.config{grid-template-columns:1fr}.plist{flex-direction:row;overflow-x:auto;gap:24px;border:0}.plist button{white-space:nowrap;font-size:17px;border-bottom-width:2px}.plist button.on{padding-left:0;border-color:var(--mint)}.plist button:after{display:none}.time{grid-template-columns:repeat(4,1fr);row-gap:34px}.certs{grid-template-columns:repeat(3,1fr)}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.pad{padding:80px 0}.hero .copy{bottom:150px}.tabs{gap:10px}.tabs button{font-size:13px}.markets{flex-direction:column;height:auto}.mk,.mk.on{flex:none;height:110px;transition:height .5s}.mk.on{height:300px}.flow{grid-template-columns:1fr;gap:20px}.sticky{height:260px;top:76px;z-index:2}.spec{grid-template-columns:1fr;position:static;margin:320px 10px 10px;position:relative;left:0;right:0}.stage img{height:310px}.time{grid-template-columns:1fr 1fr}.certs,.fgrid{grid-template-columns:1fr 1fr}.plant dl{gap:24px}.plant dd{font-size:30px}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* mobile menu */
+.burger{display:none;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);position:relative}
+.burger i,.burger i:before,.burger i:after{position:absolute;left:50%;top:50%;width:18px;height:2px;background:#fff;margin:-1px 0 0 -9px;transition:transform .3s,opacity .3s;content:""}
+.burger i:before{margin-top:-7px}.burger i:after{margin-top:5px}
+.menu-open .burger i{background:transparent}.menu-open .burger i:before{transform:translateY(7px) rotate(45deg)}.menu-open .burger i:after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1080px){
+  .burger{display:block}
+  header .wrap{gap:12px}
+  header .logo{margin-right:auto}
+  nav{display:flex;position:fixed;inset:0;background:var(--deep);flex-direction:column;justify-content:center;padding:90px 32px 40px;gap:6px;font-size:30px;font-weight:700;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.35s;z-index:-1}
+  nav a{padding:12px 0}
+  .menu-open nav{opacity:1;visibility:visible;transform:none}
+  .menu-open header,header.menu-open{background:var(--deep)}
+}
+@media(max-width:760px){header .btn{display:inline-flex;min-height:40px;padding:0 14px;font-size:12.5px;white-space:nowrap}header .btn:after{display:none}header .logo img{height:26px}}
+
+/* quote form */
+.lede{margin-top:18px;color:var(--mut);font-size:18px;max-width:640px}
+.quote-form{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:48px;align-items:start}
+.quote-form .panel{gap:34px}
+.panel h3{font-size:17px;margin-bottom:4px}.panel .hint{font-size:14px;color:var(--mut);margin-bottom:16px;display:block}
+.lrow{display:grid;grid-template-columns:1.25fr 1fr 1fr .8fr 46px;gap:10px;align-items:end;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;position:relative}
+.lrow .no{position:absolute;left:14px;top:-9px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.fld>span em{font-style:normal;color:#c0392b}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid #dcd9e6;background:#fff;font-size:16px;font-weight:500;transition:border-color .2s,box-shadow .2s}
+.lrow .fld input{background:var(--grey);border-color:transparent}
+.fld textarea{font-family:inherit;padding:14px;min-height:110px;resize:vertical;line-height:1.45}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(94,196,179,.35)}
+.fld .u{position:relative}.fld .u input{padding-right:46px}
+.fld .u b{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);font-weight:700;pointer-events:none}
+.fld.bad input,.fld.bad select{border-color:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.del{width:46px;height:50px;border-radius:12px;color:var(--mut);font-size:22px;line-height:1;transition:.2s}
+.del:hover{background:#fbe9e7;color:#c0392b}.del[hidden]{display:none!important}
+.add{align-self:flex-start;min-height:46px;padding:0 20px;border-radius:99px;font-weight:700;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);transition:.25s}
+.add:hover{background:var(--blue);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.quote-form .result .big small{font-size:.38em;margin-left:6px;opacity:.8}
+.quote-form .result li b{font-weight:600}
+.quote-form button.btn{border:0;width:100%;justify-content:center;font-size:16px}
+.quote-form button.btn[disabled]{opacity:.6;cursor:wait}
+.status{font-size:14px;min-height:20px;line-height:1.45}.status.err{color:#ffb4a8}
+.status a{text-decoration:underline}
+.note{font-size:12.5px;opacity:.6;line-height:1.5}
+.done{display:none;grid-column:1/-1;background:var(--deep);color:#fff;border-radius:22px;padding:64px 36px;text-align:center}
+.done h3{font-size:clamp(28px,3.4vw,44px);font-weight:700;margin:14px 0 10px}.done p{opacity:.8;max-width:520px;margin:0 auto 26px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--mint);margin:auto;position:relative}
+.done .tick:after{content:"";position:absolute;left:23px;top:14px;width:15px;height:28px;border:solid var(--deep);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.sent .panel,.sent .result{display:none}.sent .done{display:block}
+@media(max-width:1080px){.quote-form{grid-template-columns:1fr}.lrow{grid-template-columns:1fr 1fr}.lrow .del{grid-column:2;justify-self:end}.lrow .fld.q{grid-column:auto}}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.panel{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/img-01.svg" alt="Atlas Trafo"></a>
+    <nav id="nav" aria-label="Main"><a href="#markets">Markets</a><a href="#products">Products</a><a href="#units">Projects</a><a href="#production">Production</a><a href="#company">Company</a><a href="#quality">Quality</a></nav>
+    <a class="btn" href="#quote">Request a quote</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<section class="hero">
+  <div class="slide on"><img src="assets/img-02.jpg" alt="Atlas Trafo plant in Kemalpaşa"></div>
+  <div class="slide"><img src="assets/img-03.jpg" alt="Power transformer being loaded" style="object-position:50% 45%"></div>
+  <div class="slide"><img src="assets/img-04.jpg" alt="Production hall"></div>
+  <div class="copy"><div class="wrap">
+    <h1><span><i>Empowering</i></span><span><i>success.</i></span></h1>
+    <p>Liquid-immersed transformers up to 20 MVA and 36 kV.</p>
+    <div class="actions"><a class="btn" href="#products">Explore products</a><a class="btn line" href="https://www.atlastrafo.com/files/atlas.pdf">Catalogue</a></div>
+  </div></div>
+  <div class="tabs wrap"><button class="on">New Kemalpaşa plant</button><button>Power transformers</button><button>Production</button></div>
+</section>
+
+<section class="pad"><div class="wrap intro">
+  <div class="rv"><div class="eyebrow">Atlas Trafo</div><h2>Engineered in İzmir.<br>Energising Europe.</h2></div>
+  <div class="stats rv">
+    <div class="stat"><b data-n="20" data-s=" MVA">20 MVA</b><span>Rated power, up to</span></div>
+    <div class="stat"><b data-n="36" data-s=" kV">36 kV</b><span>Voltage level, up to</span></div>
+    <div class="stat"><b data-n="3000">3,000</b><span>Transformers per year capacity</span></div>
+    <div class="stat"><b data-n="17">17</b><span>European countries served</span></div>
+  </div>
+</div></section>
+
+<section class="pad deep" id="markets"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Markets</div><h2>Where our transformers work</h2></div></div>
+  <div class="markets">
+    <button class="mk on"><img loading="lazy" decoding="async" src="assets/img-05.jpg" alt=""><div><b>Grid</b><span>Distribution transformers for utilities and network operators.</span></div></button>
+    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-06.jpg" alt=""><div><b>Solar</b><span>Designed for inverter loads and harmonics.</span></div></button>
+    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-07.jpg" alt=""><div><b>Storage</b><span>Step-up units for battery energy storage.</span></div></button>
+    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-08.jpg" alt=""><div><b>EV charging</b><span>Power for charging hubs.</span></div></button>
+    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-09.jpg" alt=""><div><b>Industry</b><span>Tailor-made designs for plants and OEMs.</span></div></button>
+  </div>
+</div></section>
+
+<section class="pad" id="products"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Products</div><h2>Built to your specification</h2></div></div>
+  <div class="explorer">
+    <div class="plist">
+      <button class="on" data-i="dist" data-a="50 – 2,500 kVA" data-b="Up to 36 kV" data-c="Copper or aluminium">Distribution</button>
+      <button data-i="power" data-a="Up to 20 MVA" data-b="Up to 36 kV" data-c="Tailor-made design">Power</button>
+      <button data-i="solar" data-a="PV applications" data-b="Multiple LV windings" data-c="Harmonic-load design">Solar</button>
+      <button data-i="ester" data-a="FR3" data-b="MIDEL 1204 / 7131" data-c="Natural and synthetic">Ester filled</button>
+      <button data-i="pad" data-a="Compact" data-b="Outdoor installation" data-c="Custom accessories">Pad mounted</button>
+      <button data-i="oltc" data-a="Eco Tap" data-b="Vacutap" data-c="On-load regulation">With OLTC</button>
+    </div>
+    <div class="stage">
+      <img id="pimg" src="assets/img-05.jpg" alt="Selected transformer type">
+      <div class="spec"><div><small>Range</small><b id="sa">50 – 2,500 kVA</b></div><div><small>Option</small><b id="sb">Up to 36 kV</b></div><div><small>Design</small><b id="sc">Copper or aluminium</b></div></div>
+    </div>
+  </div>
+  <div hidden><img id="i-dist" src="assets/img-05.jpg" alt=""><img id="i-power" src="assets/img-10.jpg" alt=""><img id="i-solar" src="assets/img-11.jpg" alt=""><img id="i-ester" src="assets/img-12.jpg" alt=""><img id="i-pad" src="assets/img-13.jpg" alt=""><img id="i-oltc" src="assets/img-14.jpg" alt=""></div>
+</div></section>
+
+<section id="units" style="padding-bottom:110px">
+  <div class="wrap head"><div><div class="eyebrow">Projects</div><h2>From our shop floor</h2></div><div class="arrows"><button aria-label="Previous" data-d="-1"></button><button aria-label="Next" data-d="1"></button></div></div>
+  <div class="rail">
+    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-15.jpg" alt="7.5 MVA transformer"></figure><div class="meta"><b>7.5 MVA</b><span>On-load tap changer</span></div></article>
+    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-16.jpg" alt="5.5 MVA transformer"></figure><div class="meta"><b>5.5 MVA</b><span>Cable box design</span></div></article>
+    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-11.jpg" alt="5.25 MVA transformer" style="object-position:50% 60%"></figure><div class="meta"><b>5.25 MVA</b><span>20 / 0.8-0.8 kV</span></div></article>
+    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-17.jpg" alt="Distribution transformers ready for dispatch"></figure><div class="meta"><b>Series</b><span>Distribution, ready to ship</span></div></article>
+  </div>
+</section>
+
+<section class="pad journey" id="production"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Production</div><h2>Five steps, one serial number</h2></div></div>
+  <div class="flow">
+    <div class="sticky">
+      <img loading="lazy" decoding="async" class="on" src="assets/img-18.jpg" alt="Core assembly"><img loading="lazy" decoding="async" src="assets/img-19.jpg" alt="Winding"><img loading="lazy" decoding="async" src="assets/img-20.jpg" alt="Assembly"><img loading="lazy" decoding="async" src="assets/img-21.jpg" alt="Test laboratory"><img loading="lazy" decoding="async" src="assets/img-22.jpg" alt="Dispatch">
+    </div>
+    <div>
+      <div class="step on"><em>01</em><h3>Magnetic core</h3><p>Automated cutting line, high-quality CRGO steel, Tier 2 losses.</p></div>
+      <div class="step"><em>02</em><h3>Windings</h3><p>Copper or aluminium on PLC tension-controlled machines.</p></div>
+      <div class="step"><em>03</em><h3>Assembly and drying</h3><p>Vacuum ovens and oil filling under vacuum.</p></div>
+      <div class="step"><em>04</em><h3>Testing</h3><p>IEC 60076 tests in our ISO 17025 accredited laboratory.</p></div>
+      <div class="step"><em>05</em><h3>Delivery</h3><p>Every unit traceable by serial number, from material to dispatch.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="plant">
+  <img loading="lazy" decoding="async" id="px" src="assets/img-23.jpg" alt="Aerial view of the Kemalpaşa factory">
+  <div class="wrap">
+    <div><h2>Our new home<br>in Kemalpaşa</h2></div>
+    <dl>
+      <div><dd>48,500 m²</dd><dt>Total site</dt></div>
+      <div><dd>16,000 m²</dd><dt>Phase one, indoor</dt></div>
+      <div><dd>2026</dd><dt>Production start</dt></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pad" id="company"><div class="wrap">
+  <div class="eyebrow">Company</div><h2>Growing since 2014</h2>
+  <div class="time rv">
+    <div><b>2014</b><span>Founded by three transformer engineers</span></div>
+    <div><b>2015</b><span>First export to Europe</span></div>
+    <div><b>2017</b><span>KEMA type tests passed</span></div>
+    <div><b>2022</b><span>Second factory opened</span></div>
+    <div><b>2023</b><span>European office in the Netherlands</span></div>
+    <div><b>2024</b><span>Laboratory accredited by TÜRKAK</span></div>
+    <div><b>2026</b><span>New Kemalpaşa plant in production</span></div>
+  </div>
+</div></section>
+
+<section class="pad blue" id="quality">
+  <div class="wrap head"><div><div class="eyebrow">European footprint</div><h2>Trusted in 17 European countries</h2></div></div>
+  <div class="marquee"><div><span>Netherlands</span><span>Germany</span><span>Belgium</span><span>Denmark</span><span>Finland</span><span>Iceland</span><span>France</span><span>Spain</span><span>Poland</span><span>Czechia</span><span>Netherlands</span><span>Germany</span><span>Belgium</span><span>Denmark</span><span>Finland</span><span>Iceland</span><span>France</span><span>Spain</span><span>Poland</span><span>Czechia</span></div></div>
+  <div class="marquee rev" style="border-top:0"><div><span>Romania</span><span>Bulgaria</span><span>Greece</span><span>Estonia</span><span>Latvia</span><span>Bosnia</span><span>Albania</span><span>Romania</span><span>Bulgaria</span><span>Greece</span><span>Estonia</span><span>Latvia</span><span>Bosnia</span><span>Albania</span></div></div>
+  <div class="wrap certs rv">
+    <div><b>KEMA</b><span>Type tested</span></div>
+    <div><b>ISO 9001</b><span>Quality</span></div>
+    <div><b>ISO 14001</b><span>Environment</span></div>
+    <div><b>ISO 45001</b><span>Health and safety</span></div>
+    <div><b>ISO 50001</b><span>Energy</span></div>
+    <div><b>ISO 17025</b><span>Test laboratory</span></div>
+  </div>
+</section>
+
+<section class="pad" id="quote"><div class="wrap">
+  <div class="eyebrow">Quote</div><h2>Request your quotation</h2>
+  <p class="lede">Enter the rating you need: power, voltages and quantity. Add a line for each different transformer. Our sales team will reply by e-mail.</p>
+  <form class="quote-form" id="qf" novalidate>
+    <div class="panel">
+      <div>
+        <h3>Transformers</h3><span class="hint">Rated power, high and low voltage, and number of units.</span>
+        <div id="rows"></div>
+        <button type="button" class="add" id="addrow">+ Add another rating</button>
+      </div>
+      <div>
+        <h3>Your details</h3><span class="hint">So we know where to send the offer.</span>
+        <div class="g2">
+          <label class="fld"><span>Name <em>*</em></span><input name="name" autocomplete="name" required></label>
+          <label class="fld"><span>Company <em>*</em></span><input name="company" autocomplete="organization" required></label>
+          <label class="fld"><span>E-mail <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="fld"><span>Country</span><input name="country" autocomplete="country-name"></label>
+          <label class="fld"><span>Application</span><select name="application"><option>Grid / utility</option><option>Solar</option><option>Energy storage</option><option>EV charging</option><option>Industry</option><option>Other</option></select></label>
+          <label class="fld"><span>Insulating liquid</span><select name="liquid"><option>Mineral oil</option><option>Natural ester</option><option>Synthetic ester</option><option>Not sure yet</option></select></label>
+          <label class="fld"><span>Delivery location</span><input name="delivery" placeholder="City, country"></label>
+        </div>
+        <label class="fld" style="margin-top:14px"><span>Notes</span><textarea name="notes" placeholder="Vector group, tap changer, losses class, delivery date, anything else we should know"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <img src="assets/img-24.svg" alt="">
+      <div>
+        <div class="big" id="tot">0 kVA</div>
+        <small style="opacity:.65">Total requested power</small>
+      </div>
+      <ul><li><span>Ratings</span><b id="s-lines">0</b></li><li><span>Units</span><b id="s-units">0</b></li><li><span>Send to</span><b>Atlas Trafo sales</b></li></ul>
+      <div>
+        <button class="btn" type="submit" id="send">Send request</button>
+        <p class="status" id="status" role="status"></p>
+        <p class="note">By sending this form you agree that Atlas Trafo may contact you about your request.</p>
+      </div>
+    </div>
+    <div class="done" role="status"><div class="tick"></div><h3>Request received</h3><p>Thank you. Our sales team will review your ratings and reply to you by e-mail.</p><button type="button" class="btn" id="again">Send another request</button></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="assets/img-01.svg" alt="Atlas Trafo"></div>
+    <div><b>Factory and headquarters</b><p>Kemalpaşa OSB, İzmir, Türkiye</p></div>
+    <div><b>Europe office</b><p>Atlas Trafo B.V., Netherlands</p></div>
+    <div><b>Contact</b><a href="tel:+902328641133">+90 232 864 11 33</a><a href="mailto:info@atlastrafo.com">info@atlastrafo.com</a></div>
+  </div>
+  <div class="fine">Design concept, not the live website.</div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const head=$('header'),px=$('#px'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function onScroll(){
+  head.classList.toggle('solid',scrollY>40);
+  $('#bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
+  const r=px.parentNode.getBoundingClientRect();
+  if(!calm&&r.top<innerHeight&&r.bottom>0)px.style.transform=`translateY(${Math.max(-40,Math.min(40,(r.top+r.height/2-innerHeight/2)*-.07))}px)`;
+  const steps=$$('.step'),mid=innerHeight*.55;let a=0,d=1e9;
+  steps.forEach((s,i)=>{const b=s.getBoundingClientRect(),x=Math.abs(b.top+b.height/2-mid);if(x<d){d=x;a=i}});
+  steps.forEach((s,i)=>s.classList.toggle('on',i===a));
+  $$('.sticky img').forEach((m,i)=>m.classList.toggle('on',i===a));
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+const slides=$$('.slide'),tabs=$$('.tabs button');let cur=0,timer;
+function go(i){cur=i;slides.forEach((s,n)=>s.classList.toggle('on',n===i));tabs.forEach((t,n)=>t.classList.toggle('on',n===i));clearTimeout(timer);if(!calm)timer=setTimeout(()=>go((i+1)%slides.length),6000)}
+tabs.forEach((t,i)=>t.onclick=()=>go(i));go(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(b=>{if(calm)return;const n=+b.dataset.n,s=b.dataset.s||'';let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>b.textContent=n.toLocaleString('en-US')+s,1700)})}),{threshold:.2});
+$$('.rv').forEach(e=>io.observe(e));
+
+$$('.mk').forEach(m=>{const f=()=>$$('.mk').forEach(x=>x.classList.toggle('on',x===m));m.onclick=m.onfocus=m.onmouseenter=f});
+
+$$('.plist button').forEach(b=>b.onclick=()=>{
+  $$('.plist button').forEach(x=>x.classList.toggle('on',x===b));
+  const m=$('#pimg');m.src=$('#i-'+b.dataset.i).src;m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');
+  $('#sa').textContent=b.dataset.a;$('#sb').textContent=b.dataset.b;$('#sc').textContent=b.dataset.c;
+});
+
+$$('.arrows button').forEach(b=>b.onclick=()=>$('.rail').scrollBy({left:b.dataset.d*540,behavior:'smooth'}));
+
+const SALES_EMAIL='sales@atlastrafo.com';
+// Form delivery: FormSubmit (formsubmit.co) forwards each submission to SALES_EMAIL.
+const ENDPOINT='https://formsubmit.co/ajax/'+SALES_EMAIL;
+const rows=$('#rows'),fmt=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:3});
+function rowHTML(i){return `<div class="lrow"><span class="no">Rating ${i}</span>
+  <label class="fld"><span>Rated power</span><span class="u"><input data-f="kva" type="number" inputmode="decimal" min="1" step="any" placeholder="1600"><b>kVA</b></span></label>
+  <label class="fld"><span>High voltage</span><span class="u"><input data-f="hv" type="number" inputmode="decimal" min="0.1" step="any" placeholder="20"><b>kV</b></span></label>
+  <label class="fld"><span>Low voltage</span><span class="u"><input data-f="lv" type="number" inputmode="decimal" min="0.05" step="any" placeholder="0.4"><b>kV</b></span></label>
+  <label class="fld q"><span>Quantity</span><input data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+  <button type="button" class="del" aria-label="Remove this rating" title="Remove">&times;</button></div>`}
+function addRow(){rows.insertAdjacentHTML('beforeend',rowHTML(rows.children.length+1));renum()}
+function renum(){[...rows.children].forEach((r,i)=>{r.querySelector('.no').textContent='Rating '+(i+1);r.querySelector('.del').hidden=rows.children.length<2});sum()}
+function readRows(){return [...rows.children].map(r=>{const g=k=>parseFloat(r.querySelector(`[data-f=${k}]`).value);return{el:r,kva:g('kva'),hv:g('hv'),lv:g('lv'),qty:parseInt(r.querySelector('[data-f=qty]').value,10)}})}
+function sum(){
+  const rs=readRows().filter(r=>r.kva>0&&r.qty>0);
+  const kva=rs.reduce((a,r)=>a+r.kva*r.qty,0),u=rs.reduce((a,r)=>a+r.qty,0);
+  $('#tot').innerHTML=kva>=1000?fmt(kva/1000)+'<small>MVA</small>':fmt(kva)+'<small>kVA</small>';
+  $('#s-lines').textContent=rs.length;$('#s-units').textContent=u;
+}
+rows.addEventListener('input',sum);
+rows.addEventListener('click',e=>{if(e.target.closest('.del')){e.target.closest('.lrow').remove();renum()}});
+$('#addrow').onclick=()=>{addRow();rows.lastElementChild.querySelector('input').focus()};
+addRow();
+
+const qf=$('#qf'),st=$('#status'),btn=$('#send');
+function mailtoFallback(){
+  const rs=readRows().filter(r=>r.kva>0),f=new FormData(qf);
+  const body=rs.map((r,i)=>`${i+1}) ${fmt(r.kva)} kVA, ${fmt(r.hv||0)}/${fmt(r.lv||0)} kV, qty ${r.qty||1}`).join('\n')+`\n\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nE-mail: ${f.get('email')}\nPhone: ${f.get('phone')}`;
+  return 'mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent(body);
+}
+function validate(){
+  let ok=true,first=null;
+  qf.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const flag=el=>{ok=false;el.closest('.fld').classList.add('bad');first??=el};
+  readRows().forEach(r=>{
+    [['kva',r.kva>0],['hv',r.hv>0],['lv',r.lv>0],['qty',r.qty>=1]].forEach(([k,v])=>{if(!v)flag(r.el.querySelector(`[data-f=${k}]`))});
+  });
+  ['name','company','email'].forEach(n=>{const el=qf.elements[n];if(!el.value.trim()||(n==='email'&&!el.checkValidity()))flag(el)});
+  if(first)first.focus({preventScroll:false});
+  return ok;
+}
+qf.addEventListener('input',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('bad')});
+qf.addEventListener('submit',async e=>{
+  e.preventDefault();st.className='status';st.textContent='';
+  if(!validate()){st.className='status err';st.textContent='Please complete the highlighted fields.';return}
+  const f=new FormData(qf),rs=readRows(),units=rs.reduce((a,r)=>a+r.qty,0),kva=rs.reduce((a,r)=>a+r.kva*r.qty,0);
+  const p={_subject:`Atlas Trafo quote request: ${f.get('company')} (${units} unit${units>1?'s':''}, ${kva>=1000?fmt(kva/1000)+' MVA':fmt(kva)+' kVA'})`,_template:'table',_captcha:'false',_honey:f.get('_honey')||''};
+  rs.forEach((r,i)=>p[`Rating ${i+1}`]=`${fmt(r.kva)} kVA | ${fmt(r.hv)} / ${fmt(r.lv)} kV | quantity ${r.qty}`);
+  p['Total units']=units;p['Total power']=fmt(kva)+' kVA';
+  [['name','Name'],['company','Company'],['email','email'],['phone','Phone'],['country','Country'],['application','Application'],['liquid','Insulating liquid'],['delivery','Delivery location'],['notes','Notes']].forEach(([k,l])=>p[l]=(f.get(k)||'').trim()||'-');
+  p._replyto=f.get('email');
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
+    qf.classList.add('sent');qf.scrollIntoView({block:'center',behavior:'smooth'});
+  }catch(err){
+    st.className='status err';st.innerHTML=`We could not send the form. Please try again or <a href="${mailtoFallback()}">send it by e-mail</a>.`;
+  }finally{btn.disabled=false;btn.textContent='Send request'}
+});
+$('#again').onclick=()=>{qf.reset();rows.innerHTML='';addRow();qf.classList.remove('sent');sum()};
+
+// mobile menu
+const burger=$('#burger');
+function menu(o){head.classList.toggle('menu-open',o);document.body.style.overflow=o?'hidden':'';burger.setAttribute('aria-expanded',o)}
+burger.onclick=()=>menu(!head.classList.contains('menu-open'));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+onScroll();
+</script>
+
+</body>
+</html>
