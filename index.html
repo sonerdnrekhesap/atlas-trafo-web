@@ -142,9 +142,6 @@ h1 span+span i{animation-delay:.12s;color:var(--mint)}
 .marquee span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .certs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:64px}
-.certs div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px 18px;transition:.35s}
-.certs div:hover{background:#fff;color:var(--blue);transform:translateY(-6px)}
-.certs b{display:block;font-size:24px}.certs span{font-size:13px;opacity:.75}
 
 .config{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:48px}
 .panel{background:var(--grey);border-radius:22px;padding:36px;display:grid;gap:30px}
@@ -226,13 +223,61 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
 .sent .panel,.sent .result{display:none}.sent .done{display:block}
 @media(max-width:1080px){.quote-form{grid-template-columns:1fr}.lrow{grid-template-columns:1fr 1fr}.lrow .del{grid-column:2;justify-self:end}.lrow .fld.q{grid-column:auto}}
 @media(max-width:560px){.g2{grid-template-columns:1fr}.panel{padding:24px 18px}}
+
+/* language switch */
+.lang{display:flex;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);padding:3px;flex:none}
+.lang button{min-width:38px;height:34px;border-radius:99px;font-weight:700;font-size:13px;color:#fff;opacity:.75;transition:.25s}
+.lang button:hover{opacity:1}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep);opacity:1}
+.lang.in-nav{display:none;align-self:flex-start;margin-top:22px}
+@media(max-width:560px){.lang.in-head{display:none}.lang.in-nav{display:flex}.lang.in-nav button{height:40px;min-width:50px;font-size:15px}}
+
+/* clickable cards */
+.mk .go{display:block;font-style:normal;font-weight:700;color:var(--mint);max-height:0;opacity:0;overflow:hidden;transition:.5s;font-size:15px}
+.mk .go:after{content:" \2192"}
+.mk.on .go{max-height:30px;opacity:1;margin-top:12px}
+.mk{cursor:pointer}
+.unit{cursor:pointer}.unit figure{position:relative}
+.unit figure:after{content:"+";position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:26px;font-weight:300;line-height:1;transition:.3s}
+.unit:hover figure:after,.unit:focus-visible figure:after{background:var(--mint);transform:rotate(90deg)}
+.certs .cert{position:relative;text-align:left;color:inherit;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px 18px;transition:.35s;display:block}
+.certs .cert:hover{background:#fff;color:var(--blue);transform:translateY(-6px)}
+.certs .cert:after{content:"\2197";position:absolute;right:14px;top:12px;font-size:16px;opacity:.55}
+.certs .cert b{display:block;font-size:24px}.certs .cert span{font-size:13px;opacity:.75}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ref{text-align:left;padding:28px;border-radius:18px;background:var(--grey);transition:.3s;display:flex;flex-direction:column;gap:6px}
+.ref:hover{background:var(--blue);color:#fff;transform:translateY(-4px)}
+.ref small{font-weight:600;opacity:.7}.ref b{font-size:24px;line-height:1.15}.ref span{opacity:.8}
+
+/* detail window */
+dialog{border:0;border-radius:22px;padding:0;width:min(900px,calc(100% - 32px));max-height:min(88vh,740px);overflow:auto;background:#fff;color:var(--ink);margin:auto}
+dialog::backdrop{background:rgba(23,21,58,.62);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.dlg{display:grid;grid-template-columns:1fr 1.1fr;min-height:360px}
+.dlg-img{background:var(--deep);position:relative;min-height:260px;display:grid;place-items:center;overflow:hidden}
+.dlg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dlg-img .badge{color:var(--mint);font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em;text-align:center;padding:20px}
+.dlg-body{padding:44px 40px 36px;display:flex;flex-direction:column;gap:6px}
+.dlg-body h3{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;color:var(--blue);margin-bottom:8px}
+.dlg-body p{color:var(--mut);font-size:17px}
+.specs{display:grid;gap:0;margin:18px 0 22px;border-top:1px solid #dcd9e6}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #dcd9e6}
+.specs dt{color:var(--mut);font-size:14px}.specs dd{font-weight:700;color:var(--blue);text-align:right}
+.dlg-act{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto}
+.dlg-act .btn{background:var(--blue);color:#fff}.dlg-act .btn:hover{background:var(--mint);color:var(--deep)}
+.dlg-act .note2{font-size:14px;color:var(--mut)}
+.dlg-x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--deep);font-size:26px;line-height:1;box-shadow:0 2px 12px rgba(0,0,0,.18);transition:.2s}
+.dlg-x:hover{background:var(--mint)}
+@media(max-width:760px){.dlg{grid-template-columns:1fr}.dlg-img{min-height:200px}.dlg-body{padding:28px 22px}}
 </style>
 </head>
 <body>
 <header id="top">
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/img-01.svg" alt="Atlas Trafo"></a>
-    <nav id="nav" aria-label="Main"><a href="#markets">Markets</a><a href="#products">Products</a><a href="#units">Projects</a><a href="#production">Production</a><a href="#company">Company</a><a href="#quality">Quality</a></nav>
+    <nav id="nav" aria-label="Main"><a href="#markets">Markets</a><a href="#products">Products</a><a href="#units">Projects</a><a href="#references" id="nav-ref" hidden>References</a><a href="#production">Production</a><a href="#company">Company</a><a href="#quality">Quality</a><div class="lang in-nav" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="tr" aria-pressed="false">TR</button></div></nav>
+    <div class="lang in-head" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="tr" aria-pressed="false">TR</button></div>
     <a class="btn" href="#quote">Request a quote</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
   </div>
@@ -264,11 +309,11 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
 <section class="pad deep" id="markets"><div class="wrap">
   <div class="head"><div><div class="eyebrow">Markets</div><h2>Where our transformers work</h2></div></div>
   <div class="markets">
-    <button class="mk on"><img loading="lazy" decoding="async" src="assets/img-05.jpg" alt=""><div><b>Grid</b><span>Distribution transformers for utilities and network operators.</span></div></button>
-    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-06.jpg" alt=""><div><b>Solar</b><span>Designed for inverter loads and harmonics.</span></div></button>
-    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-07.jpg" alt=""><div><b>Storage</b><span>Step-up units for battery energy storage.</span></div></button>
-    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-08.jpg" alt=""><div><b>EV charging</b><span>Power for charging hubs.</span></div></button>
-    <button class="mk"><img loading="lazy" decoding="async" src="assets/img-09.jpg" alt=""><div><b>Industry</b><span>Tailor-made designs for plants and OEMs.</span></div></button>
+    <button class="mk on" data-app="Grid / utility"><img loading="lazy" decoding="async" src="assets/img-05.jpg" alt=""><div><b>Grid</b><span>Distribution transformers for utilities and network operators.</span><i class="go">Request a quote</i></div></button>
+    <button class="mk" data-app="Solar"><img loading="lazy" decoding="async" src="assets/img-06.jpg" alt=""><div><b>Solar</b><span>Designed for inverter loads and harmonics.</span><i class="go">Request a quote</i></div></button>
+    <button class="mk" data-app="Energy storage"><img loading="lazy" decoding="async" src="assets/img-07.jpg" alt=""><div><b>Storage</b><span>Step-up units for battery energy storage.</span><i class="go">Request a quote</i></div></button>
+    <button class="mk" data-app="EV charging"><img loading="lazy" decoding="async" src="assets/img-08.jpg" alt=""><div><b>EV charging</b><span>Power for charging hubs.</span><i class="go">Request a quote</i></div></button>
+    <button class="mk" data-app="Industry"><img loading="lazy" decoding="async" src="assets/img-09.jpg" alt=""><div><b>Industry</b><span>Tailor-made designs for plants and OEMs.</span><i class="go">Request a quote</i></div></button>
   </div>
 </div></section>
 
@@ -285,7 +330,7 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
     </div>
     <div class="stage">
       <img id="pimg" src="assets/img-05.jpg" alt="Selected transformer type">
-      <div class="spec"><div><small>Range</small><b id="sa">50 – 2,500 kVA</b></div><div><small>Option</small><b id="sb">Up to 36 kV</b></div><div><small>Design</small><b id="sc">Copper or aluminium</b></div></div>
+      <div class="spec"><div><small>Range</small><b id="sa" data-nt>50 – 2,500 kVA</b></div><div><small>Option</small><b id="sb" data-nt>Up to 36 kV</b></div><div><small>Design</small><b id="sc" data-nt>Copper or aluminium</b></div></div>
     </div>
   </div>
   <div hidden><img id="i-dist" src="assets/img-05.jpg" alt=""><img id="i-power" src="assets/img-10.jpg" alt=""><img id="i-solar" src="assets/img-11.jpg" alt=""><img id="i-ester" src="assets/img-12.jpg" alt=""><img id="i-pad" src="assets/img-13.jpg" alt=""><img id="i-oltc" src="assets/img-14.jpg" alt=""></div>
@@ -294,12 +339,17 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
 <section id="units" style="padding-bottom:110px">
   <div class="wrap head"><div><div class="eyebrow">Projects</div><h2>From our shop floor</h2></div><div class="arrows"><button aria-label="Previous" data-d="-1"></button><button aria-label="Next" data-d="1"></button></div></div>
   <div class="rail">
-    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-15.jpg" alt="7.5 MVA transformer"></figure><div class="meta"><b>7.5 MVA</b><span>On-load tap changer</span></div></article>
-    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-16.jpg" alt="5.5 MVA transformer"></figure><div class="meta"><b>5.5 MVA</b><span>Cable box design</span></div></article>
-    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-11.jpg" alt="5.25 MVA transformer" style="object-position:50% 60%"></figure><div class="meta"><b>5.25 MVA</b><span>20 / 0.8-0.8 kV</span></div></article>
-    <article class="unit"><figure><img loading="lazy" decoding="async" src="assets/img-17.jpg" alt="Distribution transformers ready for dispatch"></figure><div class="meta"><b>Series</b><span>Distribution, ready to ship</span></div></article>
+    <article class="unit" role="button" tabindex="0" data-k="p75"><figure><img loading="lazy" decoding="async" src="assets/img-15.jpg" alt="7.5 MVA transformer"></figure><div class="meta"><b>7.5 MVA</b><span>On-load tap changer</span></div></article>
+    <article class="unit" role="button" tabindex="0" data-k="p55"><figure><img loading="lazy" decoding="async" src="assets/img-16.jpg" alt="5.5 MVA transformer"></figure><div class="meta"><b>5.5 MVA</b><span>Cable box design</span></div></article>
+    <article class="unit" role="button" tabindex="0" data-k="p525"><figure><img loading="lazy" decoding="async" src="assets/img-11.jpg" alt="5.25 MVA transformer" style="object-position:50% 60%"></figure><div class="meta"><b>5.25 MVA</b><span>20 / 0.8-0.8 kV</span></div></article>
+    <article class="unit" role="button" tabindex="0" data-k="series"><figure><img loading="lazy" decoding="async" src="assets/img-17.jpg" alt="Distribution transformers ready for dispatch"></figure><div class="meta"><b>Series</b><span>Distribution, ready to ship</span></div></article>
   </div>
 </section>
+
+<section class="pad" id="references" hidden><div class="wrap">
+  <div class="head"><div><div class="eyebrow">References</div><h2>Recently delivered</h2></div></div>
+  <div class="refgrid" id="refgrid"></div>
+</div></section>
 
 <section class="pad journey" id="production"><div class="wrap">
   <div class="head"><div><div class="eyebrow">Production</div><h2>Five steps, one serial number</h2></div></div>
@@ -347,12 +397,12 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
   <div class="marquee"><div><span>Netherlands</span><span>Germany</span><span>Belgium</span><span>Denmark</span><span>Finland</span><span>Iceland</span><span>France</span><span>Spain</span><span>Poland</span><span>Czechia</span><span>Netherlands</span><span>Germany</span><span>Belgium</span><span>Denmark</span><span>Finland</span><span>Iceland</span><span>France</span><span>Spain</span><span>Poland</span><span>Czechia</span></div></div>
   <div class="marquee rev" style="border-top:0"><div><span>Romania</span><span>Bulgaria</span><span>Greece</span><span>Estonia</span><span>Latvia</span><span>Bosnia</span><span>Albania</span><span>Romania</span><span>Bulgaria</span><span>Greece</span><span>Estonia</span><span>Latvia</span><span>Bosnia</span><span>Albania</span></div></div>
   <div class="wrap certs rv">
-    <div><b>KEMA</b><span>Type tested</span></div>
-    <div><b>ISO 9001</b><span>Quality</span></div>
-    <div><b>ISO 14001</b><span>Environment</span></div>
-    <div><b>ISO 45001</b><span>Health and safety</span></div>
-    <div><b>ISO 50001</b><span>Energy</span></div>
-    <div><b>ISO 17025</b><span>Test laboratory</span></div>
+    <button type="button" class="cert" data-k="kema"><b>KEMA</b><span>Type tested</span></button>
+    <button type="button" class="cert" data-k="iso9001"><b>ISO 9001</b><span>Quality</span></button>
+    <button type="button" class="cert" data-k="iso14001"><b>ISO 14001</b><span>Environment</span></button>
+    <button type="button" class="cert" data-k="iso45001"><b>ISO 45001</b><span>Health and safety</span></button>
+    <button type="button" class="cert" data-k="iso50001"><b>ISO 50001</b><span>Energy</span></button>
+    <button type="button" class="cert" data-k="iso17025"><b>ISO 17025</b><span>Test laboratory</span></button>
   </div>
 </section>
 
@@ -374,8 +424,8 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
           <label class="fld"><span>E-mail <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>
           <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
           <label class="fld"><span>Country</span><input name="country" autocomplete="country-name"></label>
-          <label class="fld"><span>Application</span><select name="application"><option>Grid / utility</option><option>Solar</option><option>Energy storage</option><option>EV charging</option><option>Industry</option><option>Other</option></select></label>
-          <label class="fld"><span>Insulating liquid</span><select name="liquid"><option>Mineral oil</option><option>Natural ester</option><option>Synthetic ester</option><option>Not sure yet</option></select></label>
+          <label class="fld"><span>Application</span><select name="application"><option value="Grid / utility">Grid / utility</option><option value="Solar">Solar</option><option value="Energy storage">Energy storage</option><option value="EV charging">EV charging</option><option value="Industry">Industry</option><option value="Other">Other</option></select></label>
+          <label class="fld"><span>Insulating liquid</span><select name="liquid"><option value="Mineral oil">Mineral oil</option><option value="Natural ester">Natural ester</option><option value="Synthetic ester">Synthetic ester</option><option value="Not sure yet">Not sure yet</option></select></label>
           <label class="fld"><span>Delivery location</span><input name="delivery" placeholder="City, country"></label>
         </div>
         <label class="fld" style="margin-top:14px"><span>Notes</span><textarea name="notes" placeholder="Vector group, tap changer, losses class, delivery date, anything else we should know"></textarea></label>
@@ -385,13 +435,13 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
     <div class="result" aria-live="polite">
       <img src="assets/img-24.svg" alt="">
       <div>
-        <div class="big" id="tot">0 kVA</div>
+        <div class="big" id="tot" data-nt>0 kVA</div>
         <small style="opacity:.65">Total requested power</small>
       </div>
-      <ul><li><span>Ratings</span><b id="s-lines">0</b></li><li><span>Units</span><b id="s-units">0</b></li><li><span>Send to</span><b>Atlas Trafo sales</b></li></ul>
+      <ul><li><span>Ratings</span><b id="s-lines" data-nt>0</b></li><li><span>Units</span><b id="s-units" data-nt>0</b></li><li><span>Send to</span><b>Atlas Trafo sales</b></li></ul>
       <div>
-        <button class="btn" type="submit" id="send">Send request</button>
-        <p class="status" id="status" role="status"></p>
+        <button class="btn" type="submit" id="send" data-nt>Send request</button>
+        <p class="status" id="status" data-nt role="status"></p>
         <p class="note">By sending this form you agree that Atlas Trafo may contact you about your request.</p>
       </div>
     </div>
@@ -409,6 +459,14 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
   <div class="fine">Design concept, not the live website.</div>
 </div></footer>
 
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <button type="button" class="dlg-x" id="dlg-x" aria-label="Close">&times;</button>
+  <div class="dlg"><div class="dlg-img" id="dlg-img" data-nt></div>
+  <div class="dlg-body"><div class="eyebrow" id="dlg-k" data-nt></div><h3 id="dlg-t" data-nt></h3><div id="dlg-b" data-nt></div><div class="dlg-act" id="dlg-a" data-nt></div></div></div>
+</dialog>
+
+<script src="lang.js"></script>
+<script src="content.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const head=$('header'),px=$('#px'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -429,15 +487,19 @@ function go(i){cur=i;slides.forEach((s,n)=>s.classList.toggle('on',n===i));tabs.
 tabs.forEach((t,i)=>t.onclick=()=>go(i));go(0);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-  e.target.querySelectorAll('[data-n]').forEach(b=>{if(calm)return;const n=+b.dataset.n,s=b.dataset.s||'';let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>b.textContent=n.toLocaleString('en-US')+s,1700)})}),{threshold:.2});
+  e.target.querySelectorAll('[data-n]').forEach(b=>{if(calm)return;const n=+b.dataset.n,s=b.dataset.s||'';let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString(LOC())+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>b.textContent=n.toLocaleString(LOC())+s,1700)})}),{threshold:.2});
 $$('.rv').forEach(e=>io.observe(e));
 
-$$('.mk').forEach(m=>{const f=()=>$$('.mk').forEach(x=>x.classList.toggle('on',x===m));m.onclick=m.onfocus=m.onmouseenter=f});
+let armed=null;
+$$('.mk').forEach(m=>{const f=()=>$$('.mk').forEach(x=>x.classList.toggle('on',x===m));
+  m.onfocus=m.onmouseenter=f;
+  m.onclick=()=>{if(matchMedia('(hover:none)').matches&&armed!==m){armed=m;f();return}toQuote({app:m.dataset.app})}});
 
+function spec(b){$('#sa').textContent=t(b.dataset.a);$('#sb').textContent=t(b.dataset.b);$('#sc').textContent=t(b.dataset.c)}
 $$('.plist button').forEach(b=>b.onclick=()=>{
   $$('.plist button').forEach(x=>x.classList.toggle('on',x===b));
   const m=$('#pimg');m.src=$('#i-'+b.dataset.i).src;m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');
-  $('#sa').textContent=b.dataset.a;$('#sb').textContent=b.dataset.b;$('#sc').textContent=b.dataset.c;
+  spec(b);
 });
 
 $$('.arrows button').forEach(b=>b.onclick=()=>$('.rail').scrollBy({left:b.dataset.d*540,behavior:'smooth'}));
@@ -445,15 +507,15 @@ $$('.arrows button').forEach(b=>b.onclick=()=>$('.rail').scrollBy({left:b.datase
 const SALES_EMAIL='sales@atlastrafo.com';
 // Form delivery: FormSubmit (formsubmit.co) forwards each submission to SALES_EMAIL.
 const ENDPOINT='https://formsubmit.co/ajax/'+SALES_EMAIL;
-const rows=$('#rows'),fmt=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:3});
-function rowHTML(i){return `<div class="lrow"><span class="no">Rating ${i}</span>
+const rows=$('#rows'),fmt=n=>(+n).toLocaleString(LOC(),{maximumFractionDigits:3}),fmtE=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:3});
+function rowHTML(i){return `<div class="lrow"><span class="no" data-nt>${t('Rating')} ${i}</span>
   <label class="fld"><span>Rated power</span><span class="u"><input data-f="kva" type="number" inputmode="decimal" min="1" step="any" placeholder="1600"><b>kVA</b></span></label>
   <label class="fld"><span>High voltage</span><span class="u"><input data-f="hv" type="number" inputmode="decimal" min="0.1" step="any" placeholder="20"><b>kV</b></span></label>
   <label class="fld"><span>Low voltage</span><span class="u"><input data-f="lv" type="number" inputmode="decimal" min="0.05" step="any" placeholder="0.4"><b>kV</b></span></label>
   <label class="fld q"><span>Quantity</span><input data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
   <button type="button" class="del" aria-label="Remove this rating" title="Remove">&times;</button></div>`}
-function addRow(){rows.insertAdjacentHTML('beforeend',rowHTML(rows.children.length+1));renum()}
-function renum(){[...rows.children].forEach((r,i)=>{r.querySelector('.no').textContent='Rating '+(i+1);r.querySelector('.del').hidden=rows.children.length<2});sum()}
+function addRow(){rows.insertAdjacentHTML('beforeend',rowHTML(rows.children.length+1));i18nApply(rows.lastElementChild);renum()}
+function renum(){[...rows.children].forEach((r,i)=>{r.querySelector('.no').textContent=t('Rating')+' '+(i+1);r.querySelector('.del').hidden=rows.children.length<2});sum()}
 function readRows(){return [...rows.children].map(r=>{const g=k=>parseFloat(r.querySelector(`[data-f=${k}]`).value);return{el:r,kva:g('kva'),hv:g('hv'),lv:g('lv'),qty:parseInt(r.querySelector('[data-f=qty]').value,10)}})}
 function sum(){
   const rs=readRows().filter(r=>r.kva>0&&r.qty>0);
@@ -469,7 +531,7 @@ addRow();
 const qf=$('#qf'),st=$('#status'),btn=$('#send');
 function mailtoFallback(){
   const rs=readRows().filter(r=>r.kva>0),f=new FormData(qf);
-  const body=rs.map((r,i)=>`${i+1}) ${fmt(r.kva)} kVA, ${fmt(r.hv||0)}/${fmt(r.lv||0)} kV, qty ${r.qty||1}`).join('\n')+`\n\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nE-mail: ${f.get('email')}\nPhone: ${f.get('phone')}`;
+  const body=rs.map((r,i)=>`${i+1}) ${fmtE(r.kva)} kVA, ${fmtE(r.hv||0)}/${fmtE(r.lv||0)} kV, qty ${r.qty||1}`).join('\n')+`\n\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nE-mail: ${f.get('email')}\nPhone: ${f.get('phone')}`;
   return 'mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent(body);
 }
 function validate(){
@@ -486,22 +548,22 @@ function validate(){
 qf.addEventListener('input',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('bad')});
 qf.addEventListener('submit',async e=>{
   e.preventDefault();st.className='status';st.textContent='';
-  if(!validate()){st.className='status err';st.textContent='Please complete the highlighted fields.';return}
+  if(!validate()){st.className='status err';st.textContent=t('Please complete the highlighted fields.');return}
   const f=new FormData(qf),rs=readRows(),units=rs.reduce((a,r)=>a+r.qty,0),kva=rs.reduce((a,r)=>a+r.kva*r.qty,0);
-  const p={_subject:`Atlas Trafo quote request: ${f.get('company')} (${units} unit${units>1?'s':''}, ${kva>=1000?fmt(kva/1000)+' MVA':fmt(kva)+' kVA'})`,_template:'table',_captcha:'false',_honey:f.get('_honey')||''};
-  rs.forEach((r,i)=>p[`Rating ${i+1}`]=`${fmt(r.kva)} kVA | ${fmt(r.hv)} / ${fmt(r.lv)} kV | quantity ${r.qty}`);
-  p['Total units']=units;p['Total power']=fmt(kva)+' kVA';
+  const p={_subject:`Atlas Trafo quote request: ${f.get('company')} (${units} unit${units>1?'s':''}, ${kva>=1000?fmtE(kva/1000)+' MVA':fmtE(kva)+' kVA'})`,_template:'table',_captcha:'false',_honey:f.get('_honey')||''};
+  rs.forEach((r,i)=>p[`Rating ${i+1}`]=`${fmtE(r.kva)} kVA | ${fmtE(r.hv)} / ${fmtE(r.lv)} kV | quantity ${r.qty}`);
+  p['Total units']=units;p['Total power']=fmtE(kva)+' kVA';
   [['name','Name'],['company','Company'],['email','email'],['phone','Phone'],['country','Country'],['application','Application'],['liquid','Insulating liquid'],['delivery','Delivery location'],['notes','Notes']].forEach(([k,l])=>p[l]=(f.get(k)||'').trim()||'-');
-  p._replyto=f.get('email');
-  btn.disabled=true;btn.textContent='Sending...';
+  p._replyto=f.get('email');p['Language']=LANG().toUpperCase();
+  btn.disabled=true;btn.textContent=t('Sending...');
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
     qf.classList.add('sent');qf.scrollIntoView({block:'center',behavior:'smooth'});
   }catch(err){
-    st.className='status err';st.innerHTML=`We could not send the form. Please try again or <a href="${mailtoFallback()}">send it by e-mail</a>.`;
-  }finally{btn.disabled=false;btn.textContent='Send request'}
+    st.className='status err';st.innerHTML=`${t('We could not send the form. Please try again or')} <a href="${mailtoFallback()}">${t('send it by e-mail')}</a>.`;
+  }finally{btn.disabled=false;btn.textContent=t('Send request')}
 });
 $('#again').onclick=()=>{qf.reset();rows.innerHTML='';addRow();qf.classList.remove('sent');sum()};
 
@@ -511,6 +573,71 @@ function menu(o){head.classList.toggle('menu-open',o);document.body.style.overfl
 burger.onclick=()=>menu(!head.classList.contains('menu-open'));
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// ---- send a card's data into the quote form ----
+function toQuote(o={}){
+  if(dlg.open)closeDlg();
+  let r=[...rows.children].find(r=>['kva','hv','lv'].every(k=>!r.querySelector(`[data-f=${k}]`).value));
+  if(!r){addRow();r=rows.lastElementChild}
+  ['kva','hv','lv'].forEach(k=>{if(o[k]!=null)r.querySelector(`[data-f=${k}]`).value=o[k]});
+  if(o.app)qf.elements.application.value=o.app;
+  sum();
+  $('#quote').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>r.querySelector(r.querySelector('[data-f=kva]').value?'[data-f=hv]':'[data-f=kva]').focus({preventScroll:true}),700);
+}
+
+// ---- detail window (certificates, projects, references) ----
+const dlg=$('#dlg');let dcur=null;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kvaTxt=v=>v>=1000?fmt(v/1000)+' MVA':fmt(v)+' kVA';
+function dItem(){return dcur?(dcur.kind==='ref'?CONTENT.references[dcur.key]:CONTENT[dcur.kind][dcur.key]):null}
+function renderDlg(){
+  const it=dItem();if(!it)return;
+  const K=dcur.kind,L=(it[LANG()]||it.en)||{};
+  const isImg=f=>/\.(png|jpe?g|webp|gif)$/i.test(f||'');
+  const pic=K==='certs'?(isImg(it.file)?it.file:null):it.img;
+  $('#dlg-img').innerHTML=pic?`<img src="${esc(pic)}" alt="">`:`<div class="badge">${esc(it.tag||it.customer||'')}</div>`;
+  $('#dlg-k').textContent=K==='certs'?L.kicker:K==='ref'?t('Reference'):t('Project');
+  $('#dlg-t').textContent=K==='ref'?it.customer:L.title;
+  let specs=K==='certs'?[['Standard',it.std]]:K==='ref'?[['Country',t(it.country||'')],['Year',it.year],['Product',t(it.product||'')],['Rated power',it.kva?kvaTxt(it.kva):'']]:it.specs;
+  specs=specs.filter(x=>x[1]);
+  $('#dlg-b').innerHTML=`<p>${esc(K==='ref'?(it.note&&(it.note[LANG()]||it.note.en))||'':L.body)}</p><dl class="specs">${specs.map(x=>`<div><dt>${esc(t(x[0]))}</dt><dd>${esc(t(x[1]))}</dd></div>`).join('')}</dl>`;
+  let act='';
+  if(K==='certs')act=it.file?`<a class="btn" href="${esc(it.file)}" target="_blank" rel="noopener">${t('View certificate')}</a>`
+    :`<p class="note2">${t('Certificate copy available on request.')}</p><a class="btn" href="mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Certificate request: '+it.std)}">${t('Request a copy')}</a>`;
+  else act=`<button type="button" class="btn" data-act="quote">${t('Request a similar transformer')}</button>`;
+  $('#dlg-a').innerHTML=act;
+  $('#dlg-x').setAttribute('aria-label',t('Close'));
+}
+function openItem(kind,key){dcur={kind,key};renderDlg();if(!dlg.open)dlg.showModal();document.documentElement.style.overflow='hidden'}
+function closeDlg(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';dcur=null});
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.closest('#dlg-x'))return closeDlg();
+  if(e.target.closest('[data-act=quote]')){const it=dItem();toQuote({kva:it.kva,hv:it.hv,lv:it.lv})}
+});
+$$('.cert').forEach(b=>b.onclick=()=>openItem('certs',b.dataset.k));
+$$('.unit').forEach(a=>{a.onclick=()=>openItem('projects',a.dataset.k);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem('projects',a.dataset.k)}}});
+
+// ---- references (section shows only when content.js lists some) ----
+if(CONTENT.references.length){
+  $('#references').hidden=false;$('#nav-ref').hidden=false;
+  $('#refgrid').innerHTML=CONTENT.references.map((r,i)=>`<button type="button" class="ref" data-i="${i}"><small data-nt>${esc(r.country||'')} ${esc(r.year||'')}</small><b data-nt>${esc(r.customer)}</b><span data-nt>${esc(r.product||'')}${r.kva?' · '+esc(kvaTxt(r.kva)):''}</span></button>`).join('');
+  $$('.ref').forEach(b=>b.onclick=()=>openItem('ref',+b.dataset.i));
+}
+
+// ---- language change ----
+function refresh(){
+  const b=$('.plist .on');if(b)spec(b);
+  $$('[data-n]').forEach(b=>{if(b.closest('.in'))b.textContent=(+b.dataset.n).toLocaleString(LOC())+(b.dataset.s||'')});
+  if(!btn.disabled)btn.textContent=t('Send request');
+  st.textContent='';st.className='status';
+  renum();renderDlg();
+  $$('.ref small').forEach((el,i)=>{const r=CONTENT.references[i];el.textContent=t(r.country||'')+' '+(r.year||'')});
+  $$('.ref span').forEach((el,i)=>{const r=CONTENT.references[i];el.textContent=t(r.product||'')+(r.kva?' · '+kvaTxt(r.kva):'')});
+}
+addEventListener('langchange',refresh);
+refresh();
 onScroll();
 </script>
 
