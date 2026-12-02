@@ -200,7 +200,20 @@ const TR={
  "Factory and headquarters": "Fabrika ve genel merkez",
  "Europe office": "Avrupa ofisi",
  "Contact": "İletişim",
- "Design concept, not the live website.": "Tasarım konsepti, yayındaki web sitesi değildir."
+ "Design concept, not the live website.": "Tasarım konsepti, yayındaki web sitesi değildir.",
+ "Select": "Seçin",
+ "Other value": "Diğer değer",
+ "Up to 5 ratings per request. Power 25 kVA – 20 MVA, voltage up to 36 kV, up to 100 units per rating. For anything outside this range, use the button below the form.": "Talep başına en fazla 5 satır. Güç 25 kVA – 20 MVA, gerilim 36 kV'a kadar, satır başına en fazla 100 adet. Bu aralığın dışındaki talepler için formun altındaki butonu kullanın.",
+ "Please choose a power between 25 kVA and 20 MVA, voltages up to 36 kV and up to 100 units per rating. For other needs, use the contact button below the form.": "Lütfen 25 kVA ile 20 MVA arasında bir güç, 36 kV'a kadar gerilimler ve satır başına en fazla 100 adet seçin. Diğer ihtiyaçlar için formun altındaki iletişim butonunu kullanın.",
+ "You just sent a request. Please wait a few minutes before sending another.": "Az önce bir talep gönderdiniz. Yenisini göndermeden önce lütfen birkaç dakika bekleyin.",
+ "Daily request limit reached. Please e-mail us at info@atlastrafo.com.": "Günlük talep sınırına ulaşıldı. Lütfen bize info@atlastrafo.com adresinden e-posta gönderin.",
+ "Didn't find what you need?": "İhtiyacınız olanı bulamadınız mı?",
+ "Leave your e-mail and we will contact you.": "E-posta adresinizi bırakın, biz sizinle iletişime geçelim.",
+ "Your e-mail": "E-posta adresiniz",
+ "Contact me": "Benimle iletişime geçin",
+ "Please enter a valid e-mail address.": "Lütfen geçerli bir e-posta adresi girin.",
+ "Thank you. We will contact you soon.": "Teşekkürler. En kısa sürede sizinle iletişime geçeceğiz.",
+ "Tank factory": "Kazan fabrikası"
 };
 const ATTRS=['placeholder','aria-label','alt','title'];
 const SKIP='[data-nt],[data-n],script,style';

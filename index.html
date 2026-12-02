@@ -158,7 +158,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
 .result .btn{justify-content:center}
 
 footer{background:var(--deep);color:#fff;padding:70px 0 36px}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.fgrid{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.2fr 1fr;gap:30px}
 .fgrid img{height:34px}
 .fgrid b{display:block;margin-bottom:8px;color:var(--mint);font-size:14px}
 .fgrid p,.fgrid a:not(.btn){opacity:.8;display:block}
@@ -221,6 +221,17 @@ footer{background:var(--deep);color:#fff;padding:70px 0 36px}
 .done .tick{width:64px;height:64px;border-radius:50%;background:var(--mint);margin:auto;position:relative}
 .done .tick:after{content:"";position:absolute;left:23px;top:14px;width:15px;height:28px;border:solid var(--deep);border-width:0 4px 4px 0;transform:rotate(45deg)}
 .sent .panel,.sent .result{display:none}.sent .done{display:block}
+.pick{display:flex;flex-direction:column;gap:8px}
+.lrow .fld select{background:var(--grey);border-color:transparent;padding-right:10px}
+.cust[hidden]{display:none}
+.lim{margin:14px 0 0;display:block}
+.add[hidden]{display:none}
+.callback{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:24px;padding:26px 30px;border-radius:22px;background:var(--grey)}
+.callback h3{font-size:19px;margin-bottom:4px}.callback p{color:var(--mut);font-size:15px;max-width:460px}
+.callback form{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:300px;max-width:560px;flex-wrap:wrap}
+.callback .fld{flex:1;min-width:220px}
+.callback button.btn{border:0;white-space:nowrap}.callback button.btn[disabled]{opacity:.6;cursor:default}
+.callback .status{width:100%;margin:0}.callback .status.err{color:#c0392b}.callback .status.ok{color:var(--blue);font-weight:600}
 @media(max-width:1080px){.quote-form{grid-template-columns:1fr}.lrow{grid-template-columns:1fr 1fr}.lrow .del{grid-column:2;justify-self:end}.lrow .fld.q{grid-column:auto}}
 @media(max-width:560px){.g2{grid-template-columns:1fr}.panel{padding:24px 18px}}
 
@@ -415,6 +426,7 @@ dialog[open]{animation:pop .45s var(--ease)}
         <h3>Transformers</h3><span class="hint">Rated power, high and low voltage, and number of units.</span>
         <div id="rows"></div>
         <button type="button" class="add" id="addrow">+ Add another rating</button>
+        <span class="hint lim">Up to 5 ratings per request. Power 25 kVA – 20 MVA, voltage up to 36 kV, up to 100 units per rating. For anything outside this range, use the button below the form.</span>
       </div>
       <div>
         <h3>Your details</h3><span class="hint">So we know where to send the offer.</span>
@@ -447,13 +459,23 @@ dialog[open]{animation:pop .45s var(--ease)}
     </div>
     <div class="done" role="status"><div class="tick"></div><h3>Request received</h3><p>Thank you. Our sales team will review your ratings and reply to you by e-mail.</p><button type="button" class="btn" id="again">Send another request</button></div>
   </form>
+  <div class="callback" id="cb">
+    <div><h3>Didn't find what you need?</h3><p>Leave your e-mail and we will contact you.</p></div>
+    <form id="cbf" novalidate>
+      <label class="fld"><input name="cbmail" type="email" maxlength="120" autocomplete="email" placeholder="Your e-mail" aria-label="Your e-mail" required></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="cbsend" data-nt>Contact me</button>
+      <p class="status" id="cbs" role="status"></p>
+    </form>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="fgrid">
     <div><img src="assets/img-01.svg" alt="Atlas Trafo"></div>
-    <div><b>Factory and headquarters</b><p>Kemalpaşa OSB, İzmir, Türkiye</p></div>
-    <div><b>Europe office</b><p>Atlas Trafo B.V., Netherlands</p></div>
+    <div><b>Factory and headquarters</b><p>Kemalpaşa OSB Mah.<br>İzmir Kemalpaşa Asfaltı Cad. No: 73/1<br>35730 Kemalpaşa / İzmir<br>Türkiye</p></div>
+    <div><b>Tank factory</b><p>Pancar OSB 6. Cad. No: 4<br>Torbalı / İzmir<br>Türkiye</p></div>
+    <div><b>Europe office</b><p>Atlas Trafo B.V.<br>Noorddammerweg 111-02<br>1187 ZS Amstelveen<br>Netherlands</p></div>
     <div><b>Contact</b><a href="tel:+902328641133">+90 232 864 11 33</a><a href="mailto:info@atlastrafo.com">info@atlastrafo.com</a></div>
   </div>
   <div class="fine">Design concept, not the live website.</div>
@@ -508,14 +530,30 @@ const SALES_EMAIL='sales@atlastrafo.com';
 // Form delivery: FormSubmit (formsubmit.co) forwards each submission to SALES_EMAIL.
 const ENDPOINT='https://formsubmit.co/ajax/'+SALES_EMAIL;
 const rows=$('#rows'),fmt=n=>(+n).toLocaleString(LOC(),{maximumFractionDigits:3}),fmtE=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:3});
+// Allowed ranges and the usual ratings (from our quotation history). Values outside the lists can be typed under "Other value".
+const KVA=[25,50,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500,16000,20000],
+  HVS=[6,10,10.5,11,15,15.75,20,21,22,30,33,35,36],
+  LVS=[0.4,0.415,0.42,0.433,0.48,0.69,0.8],
+  LIM={kva:[25,20000],hv:[1,36],lv:[0.1,36],qty:[1,100]},MAXROWS=5;
+const optLbl=(k,v)=>k==='kva'?(v>=10000?fmt(v/1000)+' MVA':fmt(v)+' kVA'):fmt(v)+' kV';
+function pick(k,list,ph,unit,label){
+  return `<label class="fld"><span>${label}</span><span class="pick"><select data-s="${k}"><option value="">Select</option>${list.map(v=>`<option value="${v}" data-v="${v}" data-nt>${optLbl(k,v)}</option>`).join('')}<option value="x">Other value</option></select><span class="u cust" hidden><input data-f="${k}" type="number" inputmode="decimal" min="${LIM[k][0]}" max="${LIM[k][1]}" step="any" placeholder="${ph}"><b>${unit}</b></span></span></label>`}
 function rowHTML(i){return `<div class="lrow"><span class="no" data-nt>${t('Rating')} ${i}</span>
-  <label class="fld"><span>Rated power</span><span class="u"><input data-f="kva" type="number" inputmode="decimal" min="1" step="any" placeholder="1600"><b>kVA</b></span></label>
-  <label class="fld"><span>High voltage</span><span class="u"><input data-f="hv" type="number" inputmode="decimal" min="0.1" step="any" placeholder="20"><b>kV</b></span></label>
-  <label class="fld"><span>Low voltage</span><span class="u"><input data-f="lv" type="number" inputmode="decimal" min="0.05" step="any" placeholder="0.4"><b>kV</b></span></label>
-  <label class="fld q"><span>Quantity</span><input data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+  ${pick('kva',KVA,'1600','kVA','Rated power')}
+  ${pick('hv',HVS,'20','kV','High voltage')}
+  ${pick('lv',LVS,'0.4','kV','Low voltage')}
+  <label class="fld q"><span>Quantity</span><input data-f="qty" type="number" inputmode="numeric" min="${LIM.qty[0]}" max="${LIM.qty[1]}" step="1" value="1"></label>
   <button type="button" class="del" aria-label="Remove this rating" title="Remove">&times;</button></div>`}
-function addRow(){rows.insertAdjacentHTML('beforeend',rowHTML(rows.children.length+1));i18nApply(rows.lastElementChild);renum()}
-function renum(){[...rows.children].forEach((r,i)=>{r.querySelector('.no').textContent=t('Rating')+' '+(i+1);r.querySelector('.del').hidden=rows.children.length<2});sum()}
+function setField(r,k,v){const s=r.querySelector(`[data-s=${k}]`),i=r.querySelector(`[data-f=${k}]`),c=s.parentElement.querySelector('.cust');
+  i.value=v;if([...s.options].some(o=>o.value===String(v))){s.value=String(v);c.hidden=true}else{s.value='x';c.hidden=false}}
+function addRow(){if(rows.children.length>=MAXROWS)return;rows.insertAdjacentHTML('beforeend',rowHTML(rows.children.length+1));i18nApply(rows.lastElementChild);renum()}
+function renum(){[...rows.children].forEach((r,i)=>{r.querySelector('.no').textContent=t('Rating')+' '+(i+1);r.querySelector('.del').hidden=rows.children.length<2});$('#addrow').hidden=rows.children.length>=MAXROWS;sum()}
+rows.addEventListener('change',e=>{const s=e.target.closest('select[data-s]');if(!s)return;
+  const i=s.parentElement.querySelector('[data-f]'),c=s.parentElement.querySelector('.cust');
+  s.closest('.fld').classList.remove('bad');
+  if(s.value==='x'){c.hidden=false;i.value='';i.focus()}else{c.hidden=true;i.value=s.value}
+  sum()});
+addEventListener('langchange',()=>rows.querySelectorAll('option[data-v]').forEach(o=>{o.textContent=optLbl(o.closest('select').dataset.s,+o.dataset.v)}));
 function readRows(){return [...rows.children].map(r=>{const g=k=>parseFloat(r.querySelector(`[data-f=${k}]`).value);return{el:r,kva:g('kva'),hv:g('hv'),lv:g('lv'),qty:parseInt(r.querySelector('[data-f=qty]').value,10)}})}
 function sum(){
   const rs=readRows().filter(r=>r.kva>0&&r.qty>0);
@@ -534,38 +572,70 @@ function mailtoFallback(){
   const body=rs.map((r,i)=>`${i+1}) ${fmtE(r.kva)} kVA, ${fmtE(r.hv||0)}/${fmtE(r.lv||0)} kV, qty ${r.qty||1}`).join('\n')+`\n\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nE-mail: ${f.get('email')}\nPhone: ${f.get('phone')}`;
   return 'mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent(body);
 }
+let rangeBad=false;
 function validate(){
-  let ok=true,first=null;
+  let ok=true,first=null;rangeBad=false;
   qf.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   const flag=el=>{ok=false;el.closest('.fld').classList.add('bad');first??=el};
   readRows().forEach(r=>{
-    [['kva',r.kva>0],['hv',r.hv>0],['lv',r.lv>0],['qty',r.qty>=1]].forEach(([k,v])=>{if(!v)flag(r.el.querySelector(`[data-f=${k}]`))});
+    ['kva','hv','lv','qty'].forEach(k=>{
+      const v=r[k],[a,b]=LIM[k],inp=r.el.querySelector(`[data-f=${k}]`),cust=inp.closest('.cust');
+      if(!(v>=a&&v<=b)){if(v>0)rangeBad=true;flag(cust&&cust.hidden?r.el.querySelector(`[data-s=${k}]`):inp)}
+    });
   });
   ['name','company','email'].forEach(n=>{const el=qf.elements[n];if(!el.value.trim()||(n==='email'&&!el.checkValidity()))flag(el)});
   if(first)first.focus({preventScroll:false});
   return ok;
 }
+// Light client-side throttle so the sales mailbox is not flooded (per browser). Cooldown between sends and a daily cap.
+const T0=Date.now();
+function rl(key,gap,perDay){
+  try{const now=Date.now(),log=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>now-x<864e5);
+    if(log.length&&now-log[log.length-1]<gap)return 'wait';if(log.length>=perDay)return 'day'}catch(e){}return ''}
+function rlHit(key){try{const log=JSON.parse(localStorage.getItem(key)||'[]');log.push(Date.now());localStorage.setItem(key,JSON.stringify(log.slice(-10)))}catch(e){}}
+const RL_MSG={wait:'You just sent a request. Please wait a few minutes before sending another.',day:'Daily request limit reached. Please e-mail us at info@atlastrafo.com.'};
 qf.addEventListener('input',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('bad')});
 qf.addEventListener('submit',async e=>{
   e.preventDefault();st.className='status';st.textContent='';
-  if(!validate()){st.className='status err';st.textContent=t('Please complete the highlighted fields.');return}
+  if(!validate()){st.className='status err';st.textContent=t(rangeBad?'Please choose a power between 25 kVA and 20 MVA, voltages up to 36 kV and up to 100 units per rating. For other needs, use the contact button below the form.':'Please complete the highlighted fields.');return}
   const f=new FormData(qf),rs=readRows(),units=rs.reduce((a,r)=>a+r.qty,0),kva=rs.reduce((a,r)=>a+r.kva*r.qty,0);
+  if(f.get('_honey')||Date.now()-T0<4000){qf.classList.add('sent');return}
+  const lim=rl('atlas-quote-log',10*60e3,3);if(lim){st.className='status err';st.textContent=t(RL_MSG[lim]);return}
   const p={_subject:`Atlas Trafo quote request: ${f.get('company')} (${units} unit${units>1?'s':''}, ${kva>=1000?fmtE(kva/1000)+' MVA':fmtE(kva)+' kVA'})`,_template:'table',_captcha:'false',_honey:f.get('_honey')||''};
   rs.forEach((r,i)=>p[`Rating ${i+1}`]=`${fmtE(r.kva)} kVA | ${fmtE(r.hv)} / ${fmtE(r.lv)} kV | quantity ${r.qty}`);
   p['Total units']=units;p['Total power']=fmtE(kva)+' kVA';
   [['name','Name'],['company','Company'],['email','email'],['phone','Phone'],['country','Country'],['application','Application'],['liquid','Insulating liquid'],['delivery','Delivery location'],['notes','Notes']].forEach(([k,l])=>p[l]=(f.get(k)||'').trim()||'-');
   p._replyto=f.get('email');p['Language']=LANG().toUpperCase();
+  Object.keys(p).forEach(k=>{if(typeof p[k]==='string')p[k]=p[k].slice(0,1000)});
   btn.disabled=true;btn.textContent=t('Sending...');
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-    qf.classList.add('sent');qf.scrollIntoView({block:'center',behavior:'smooth'});
+    rlHit('atlas-quote-log');qf.classList.add('sent');qf.scrollIntoView({block:'center',behavior:'smooth'});
   }catch(err){
     st.className='status err';st.innerHTML=`${t('We could not send the form. Please try again or')} <a href="${mailtoFallback()}">${t('send it by e-mail')}</a>.`;
   }finally{btn.disabled=false;btn.textContent=t('Send request')}
 });
 $('#again').onclick=()=>{qf.reset();rows.innerHTML='';addRow();qf.classList.remove('sent');sum()};
+
+// "Not what you need?" e-mail only callback request
+const cbf=$('#cbf'),cbs=$('#cbs'),cbb=$('#cbsend');
+cbf.addEventListener('input',()=>cbf.elements.cbmail.closest('.fld').classList.remove('bad'));
+cbf.addEventListener('submit',async e=>{
+  e.preventDefault();cbs.className='status';cbs.textContent='';
+  const m=cbf.elements.cbmail,mail=m.value.trim();
+  if(!mail||!m.checkValidity()){m.closest('.fld').classList.add('bad');cbs.className='status err';cbs.textContent=t('Please enter a valid e-mail address.');m.focus();return}
+  if(cbf.elements._honey.value||Date.now()-T0<3000){cbs.className='status ok';cbs.textContent=t('Thank you. We will contact you soon.');return}
+  const lim=rl('atlas-cb-log',10*60e3,2);if(lim){cbs.className='status err';cbs.textContent=t(RL_MSG[lim]);return}
+  cbb.disabled=true;
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Atlas Trafo website: please contact me',_template:'table',_captcha:'false',_honey:'',_replyto:mail,'E-mail':mail.slice(0,120),'Language':LANG().toUpperCase(),'Request':'Visitor did not find the right transformer and asks us to get in touch.'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
+    rlHit('atlas-cb-log');m.readOnly=true;cbs.className='status ok';cbs.textContent=t('Thank you. We will contact you soon.');
+  }catch(err){cbb.disabled=false;cbs.className='status err';cbs.innerHTML=`${t('We could not send the form. Please try again or')} <a href="mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Please contact me')}">${t('send it by e-mail')}</a>.`}
+});
 
 // mobile menu
 const burger=$('#burger');
@@ -579,11 +649,11 @@ function toQuote(o={}){
   if(dlg.open)closeDlg();
   let r=[...rows.children].find(r=>['kva','hv','lv'].every(k=>!r.querySelector(`[data-f=${k}]`).value));
   if(!r){addRow();r=rows.lastElementChild}
-  ['kva','hv','lv'].forEach(k=>{if(o[k]!=null)r.querySelector(`[data-f=${k}]`).value=o[k]});
+  ['kva','hv','lv'].forEach(k=>{if(o[k]!=null)setField(r,k,o[k])});
   if(o.app)qf.elements.application.value=o.app;
   sum();
   $('#quote').scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>r.querySelector(r.querySelector('[data-f=kva]').value?'[data-f=hv]':'[data-f=kva]').focus({preventScroll:true}),700);
+  setTimeout(()=>r.querySelector(r.querySelector('[data-f=kva]').value?'[data-s=hv]':'[data-s=kva]').focus({preventScroll:true}),700);
 }
 
 // ---- detail window (certificates, projects, references) ----
