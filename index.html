@@ -46,8 +46,8 @@ header .btn{min-height:44px;padding:0 22px}
 @keyframes ken{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,24,82,.9),rgba(49,49,135,.35) 60%,rgba(49,49,135,.1)),linear-gradient(0deg,rgba(30,24,82,.85),transparent 45%)}
 .hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:190px}
-h1{font-size:clamp(52px,9vw,128px);font-weight:800;line-height:.95;letter-spacing:-.04em}
-h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1{font-size:clamp(46px,9vw,128px);font-weight:800;line-height:1;letter-spacing:-.03em}
+h1 span{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
 h1 span i{display:block;font-style:normal;animation:up 1.1s var(--ease) both}
 h1 span+span i{animation-delay:.12s;color:var(--mint)}
 @keyframes up{from{transform:translateY(105%)}}
@@ -65,7 +65,10 @@ h1 span+span i{animation-delay:.12s;color:var(--mint)}
 .stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dcd9e6}
 .stat{padding:26px 0;border-bottom:1px solid #dcd9e6}
 .stat b{display:block;font-size:clamp(36px,4vw,56px);font-weight:300;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
-.stat span{font-size:14px;color:var(--mut);font-weight:500}
+.stat span{display:block;padding-right:16px;font-size:14px;line-height:1.35;color:var(--mut);font-weight:500}
+h1,h2,h3,.tabs button,.plist button{text-wrap:balance;overflow-wrap:break-word}
+p,.stat span,.dlg-body{text-wrap:pretty;overflow-wrap:break-word}
+.tabs{align-items:start}
 
 .deep{background:var(--deep);color:#fff}
 .deep .eyebrow{color:var(--mint)}
